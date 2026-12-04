@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -6,6 +7,7 @@ import logo from "@/assets/logo-leticia-souza.png";
 import { LogOut, Home, MessageSquare, Building2, BookOpen, Settings, Building, Users, RefreshCw } from "lucide-react";
 
 export const Route = createFileRoute("/admin")({
+  head: () => ({ meta: pageMetadata("Área administrativa | Letícia Souza Imóveis", "Acesso administrativo ao portal Letícia Souza.", true) }),
   component: AdminLayout,
 });
 

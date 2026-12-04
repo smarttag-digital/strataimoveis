@@ -45,6 +45,10 @@ export const Route = createFileRoute("/imoveis/")({
     meta: [
       { title: "Imóveis à venda e para alugar em Tatuí — Letícia Souza Imóveis" },
       { name: "description", content: "Busque casas, apartamentos, terrenos e condomínios em Tatuí e região. Filtros por valor, bairro, dormitórios e mais." },
+      { property: "og:title", content: "Imóveis em Tatuí | Letícia Souza Imóveis" },
+      { property: "og:description", content: "Casas, apartamentos e terrenos para morar ou investir em Tatuí e região." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ImoveisPage,

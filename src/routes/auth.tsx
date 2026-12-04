@@ -1,9 +1,11 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/logo-leticia-souza.png";
 
 export const Route = createFileRoute("/auth")({
+  head: () => ({ meta: pageMetadata("Entrar no painel | Letícia Souza Imóveis", "Entrar no painel do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: AuthPage,
 });
 

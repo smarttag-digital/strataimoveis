@@ -8,7 +8,11 @@ export const Route = createFileRoute("/admin/crm")({
   component: AdminCrmPage,
   head: () => ({
     meta: [
-      { title: "Integração SmartFlow | Painel" },
+      { title: "Integração SmartFlow | Letícia Souza Imóveis" },
+      { property: "og:title", content: "Integração SmartFlow | Letícia Souza Imóveis" },
+      { property: "og:description", content: "Situação administrativa da integração do portal com o SmartFlow." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { name: "description", content: "Status da integração do portal com o CRM SmartFlow." },
       { name: "robots", content: "noindex, nofollow" },
     ],

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -15,9 +16,7 @@ const FALLBACK_PROPERTY_IMAGE = "/placeholder.svg";
 export const Route = createFileRoute("/imoveis/$slug")({
   component: PropertyDetail,
   head: ({ params }) => ({
-    meta: [
-      { title: `Imóvel · ${params.slug.replace(/-/g, " ")}` },
-    ],
+    meta: pageMetadata(`Imóvel · ${params.slug.replace(/-/g, " ")} | Letícia Souza Imóveis`, "Informações, fotos e atendimento para este imóvel em Tatuí e região."),
     links: [{ rel: "canonical", href: `https://strataimoveis.lovable.app/imoveis/${params.slug}` }],
   }),
 });

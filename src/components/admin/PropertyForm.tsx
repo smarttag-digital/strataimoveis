@@ -6,6 +6,7 @@ import { compressImageForUpload } from "@/lib/image-upload";
 import { isValidVideoUrl } from "@/lib/video-url";
 import { defaultWatermark, type WatermarkSettings } from "@/lib/watermark";
 import { Upload, X, Loader2, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 export type PropertyFormValues = {
   title: string;
@@ -124,6 +125,7 @@ export function PropertyForm({
     const wm = skipWatermark[target] ? undefined : watermark;
     const urls: string[] = [];
     for (const file of Array.from(files)) {
+      try {
       const compressed = await compressImageForUpload(file, wm);
       const ext = compressed.extension;
       const path = `properties/${crypto.randomUUID()}.${ext}`;
@@ -134,6 +136,10 @@ export function PropertyForm({
       if (!error) {
         const { data } = supabase.storage.from("property-media").getPublicUrl(path);
         urls.push(data.publicUrl);
+      }
+      else toast.error("Não foi possível enviar a imagem.");
+      } catch {
+        toast.error("Imagem inválida. Use JPG, PNG, WebP ou GIF.");
       }
     }
     if (target === "cover" && urls[0]) up("cover_image", urls[0]);

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState, useEffect } from "react";
@@ -6,8 +7,10 @@ import { toast } from "sonner";
 import { Loader2, Upload, X, Trash2 } from "lucide-react";
 import { defaultWatermark, type WatermarkSettings, type WatermarkPosition } from "@/lib/watermark";
 import { defaultEditorialVideo, defaultRealtorProfile, type EditorialVideo, type RealtorProfile } from "@/lib/site-settings";
+import { compressImageForUpload } from "@/lib/image-upload";
 
 export const Route = createFileRoute("/admin/configuracoes")({
+  head: () => ({ meta: pageMetadata("Configurações do painel | Letícia Souza Imóveis", "Configurações do painel do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: Configuracoes,
 });
 
@@ -91,17 +94,17 @@ function Configuracoes() {
   async function uploadRealtorPhoto(file: File) {
     setUploadingPhoto(true);
     try {
-      const ext = file.name.split(".").pop() || "jpg";
-      const path = `agents/profile-${Date.now()}.${ext}`;
-      const { error } = await supabase.storage.from("property-media").upload(path, file, {
-        upsert: true, contentType: file.type,
+      const compressed = await compressImageForUpload(file);
+      const path = `agents/profile-${Date.now()}.${compressed.extension}`;
+      const { error } = await supabase.storage.from("property-media").upload(path, compressed.file, {
+        upsert: true, contentType: compressed.file.type,
       });
       if (error) throw error;
       const { data: pub } = supabase.storage.from("property-media").getPublicUrl(path);
       setRealtor((current) => ({ ...current, photo: pub.publicUrl }));
       toast.success("Foto carregada. Clique em Salvar para aplicar.");
     } catch (error) {
-      toast.error(`Erro no upload: ${error instanceof Error ? error.message : "tente novamente"}`);
+      toast.error("Não foi possível enviar a foto. Use uma imagem JPG, PNG, WebP ou GIF válida.");
     } finally {
       setUploadingPhoto(false);
     }

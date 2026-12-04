@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
@@ -7,6 +8,7 @@ import { whatsappLink } from "@/lib/site";
 import { CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/contato")({
+  head: () => ({ meta: pageMetadata("Contato | Letícia Souza Imóveis", "Contato do portal Letícia Souza Imóveis em Tatuí e região.", false) }),
   component: ContatoPage,
 });
 

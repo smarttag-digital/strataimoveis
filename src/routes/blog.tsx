@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,6 +7,7 @@ import { Newspaper } from "lucide-react";
 import { useFeatures } from "@/lib/site-settings";
 
 export const Route = createFileRoute("/blog")({
+  head: () => ({ meta: pageMetadata("Blog imobiliário | Letícia Souza Imóveis", "Blog imobiliário do portal Letícia Souza Imóveis em Tatuí e região.", false) }),
   component: BlogPage,
 });
 

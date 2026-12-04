@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -5,6 +6,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/imovel/$ref")({
+  head: () => ({ meta: pageMetadata("Imóvel por referência | Letícia Souza Imóveis", "Imóvel por referência do portal Letícia Souza Imóveis em Tatuí e região.", false) }),
   component: ImovelByRef,
 });
 

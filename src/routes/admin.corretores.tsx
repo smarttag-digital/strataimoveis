@@ -1,11 +1,14 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Plus, Trash2, Loader2, Upload, X } from "lucide-react";
 import { toast } from "sonner";
+import { compressImageForUpload } from "@/lib/image-upload";
 
 export const Route = createFileRoute("/admin/corretores")({
+  head: () => ({ meta: pageMetadata("Corretores no painel | Letícia Souza Imóveis", "Corretores no painel do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: AdminCorretores,
 });
 
@@ -56,14 +59,18 @@ function AdminCorretores() {
   async function uploadPhoto(file: File | null) {
     if (!file || !editing) return;
     setUploading(true);
-    const ext = file.name.split(".").pop();
-    const path = `agents/${crypto.randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from("property-media").upload(path, file, { contentType: file.type });
+    try {
+    const compressed = await compressImageForUpload(file);
+    const path = `agents/${crypto.randomUUID()}.${compressed.extension}`;
+    const { error } = await supabase.storage.from("property-media").upload(path, compressed.file, { contentType: compressed.file.type });
+    if (error) throw error;
     if (!error) {
       const { data } = supabase.storage.from("property-media").getPublicUrl(path);
       setEditing({ ...editing, photo: data.publicUrl });
     }
-    setUploading(false);
+    } catch {
+      toast.error("Não foi possível enviar a foto. Use uma imagem JPG, PNG, WebP ou GIF válida.");
+    } finally { setUploading(false); }
   }
 
   return (

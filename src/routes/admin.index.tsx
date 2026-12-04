@@ -1,9 +1,11 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Building2, MessageSquare, BookOpen } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
+  head: () => ({ meta: pageMetadata("Visão geral do painel | Letícia Souza Imóveis", "Visão geral do painel do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: AdminHome,
 });
 

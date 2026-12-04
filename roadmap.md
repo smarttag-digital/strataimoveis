@@ -9,7 +9,9 @@
 - [x] Validar desktop, mobile, formulários e navegação existente
 
 # Auditoria de segurança
-- [ ] Diagnosticar código, permissões, arquivos, autenticação e integrações
-- [ ] Executar testes controlados sem alterar dados reais ou enviar ao CRM
-- [ ] Aplicar e testar correções locais seguras
-- [ ] Relatar 21 pontos, evidências e limitações; propor mudanças relevantes para aprovação
+- [x] Diagnosticar código, permissões, arquivos, autenticação e integrações
+- [x] Executar testes controlados anônimos/com conta comum, sem alterar dados reais ou enviar ao CRM
+- [x] Aplicar e testar correções locais seguras
+- [x] Relatar 21 pontos, evidências e limitações; propor mudanças relevantes para aprovação
+- [ ] Aplicar segunda etapa de permissões, uploads e proteção de abuso — aguarda aprovação do plano e limites
+- [ ] Validar renovação normal, CRUD administrativo e envio CRM real — aguarda sessão de login e cenário de teste autorizado

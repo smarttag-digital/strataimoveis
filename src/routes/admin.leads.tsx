@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -5,6 +6,7 @@ import { Download } from "lucide-react";
 import { csvCell } from "@/lib/security-validation";
 
 export const Route = createFileRoute("/admin/leads")({
+  head: () => ({ meta: pageMetadata("Central de leads | Letícia Souza Imóveis", "Central de leads do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: AdminLeads,
 });
 

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { compressImageForUpload } from "@/lib/image-upload";
 import { Upload, X, Loader2, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 export type DevelopmentFormValues = {
   name: string;
@@ -76,6 +77,7 @@ export function DevelopmentForm({
     setUploading(true);
     const urls: string[] = [];
     for (const file of Array.from(files)) {
+      try {
       const compressed = await compressImageForUpload(file);
       const ext = compressed.extension;
       const path = `developments/${crypto.randomUUID()}.${ext}`;
@@ -83,6 +85,10 @@ export function DevelopmentForm({
       if (!error) {
         const { data } = supabase.storage.from("property-media").getPublicUrl(path);
         urls.push(data.publicUrl);
+      }
+      else toast.error("Não foi possível enviar a imagem.");
+      } catch {
+        toast.error("Imagem inválida. Use JPG, PNG, WebP ou GIF.");
       }
     }
     if (target === "cover" && urls[0]) up("cover_image", urls[0]);

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -5,6 +6,7 @@ import { DevelopmentForm, type DevelopmentFormValues } from "@/components/admin/
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/empreendimentos/$id/editar")({
+  head: () => ({ meta: pageMetadata("Editar empreendimento | Letícia Souza Imóveis", "Editar empreendimento do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: EditarEmpreendimento,
 });
 

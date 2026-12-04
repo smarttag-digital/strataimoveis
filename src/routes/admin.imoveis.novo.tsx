@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/page-metadata";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { PropertyForm, type PropertyFormValues } from "@/components/admin/PropertyForm";
@@ -5,6 +6,7 @@ import { toPropertyPayload } from "@/lib/property-payload";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/imoveis/novo")({
+  head: () => ({ meta: pageMetadata("Novo imóvel | Letícia Souza Imóveis", "Novo imóvel do portal Letícia Souza Imóveis em Tatuí e região.", true) }),
   component: NovoImovel,
 });
 
