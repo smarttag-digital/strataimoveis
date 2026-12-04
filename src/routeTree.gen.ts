@@ -9,62 +9,37 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as EmpreendimentosRouteImport } from './routes/empreendimentos'
-import { Route as ContatoRouteImport } from './routes/contato'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ImoveisIndexRouteImport } from './routes/imoveis.index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as EmpreendimentosRouteImport } from './routes/empreendimentos'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
-import { Route as ImovelRefRouteImport } from './routes/imovel.$ref'
-import { Route as ImoveisSlugRouteImport } from './routes/imoveis.$slug'
-import { Route as EmpreendimentoSlugRouteImport } from './routes/empreendimento.$slug'
-import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
-import { Route as AdminCrmRouteImport } from './routes/admin.crm'
-import { Route as AdminCorretoresRouteImport } from './routes/admin.corretores'
-import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
 import { Route as AdminBlogRouteImport } from './routes/admin.blog'
-import { Route as AdminImoveisIndexRouteImport } from './routes/admin.imoveis.index'
+import { Route as AdminConfiguracoesRouteImport } from './routes/admin.configuracoes'
+import { Route as AdminCorretoresRouteImport } from './routes/admin.corretores'
+import { Route as AdminCrmRouteImport } from './routes/admin.crm'
+import { Route as AdminLeadsRouteImport } from './routes/admin.leads'
+import { Route as EmpreendimentoSlugRouteImport } from './routes/empreendimento.$slug'
+import { Route as ImoveisIndexRouteImport } from './routes/imoveis.index'
+import { Route as ImoveisSlugRouteImport } from './routes/imoveis.$slug'
+import { Route as ImovelRefRouteImport } from './routes/imovel.$ref'
 import { Route as AdminEmpreendimentosIndexRouteImport } from './routes/admin.empreendimentos.index'
-import { Route as AdminImoveisNovoRouteImport } from './routes/admin.imoveis.novo'
 import { Route as AdminEmpreendimentosNovoRouteImport } from './routes/admin.empreendimentos.novo'
-import { Route as ApiPublicCrmLeadsRouteImport } from './routes/api/public/crm/leads'
-import { Route as ApiPublicCrmImoveisRouteImport } from './routes/api/public/crm/imoveis'
-import { Route as ApiPublicCrmEmpreendimentosRouteImport } from './routes/api/public/crm/empreendimentos'
-import { Route as AdminImoveisIdEditarRouteImport } from './routes/admin.imoveis.$id.editar'
+import { Route as AdminImoveisIndexRouteImport } from './routes/admin.imoveis.index'
+import { Route as AdminImoveisNovoRouteImport } from './routes/admin.imoveis.novo'
 import { Route as AdminEmpreendimentosIdEditarRouteImport } from './routes/admin.empreendimentos.$id.editar'
+import { Route as AdminImoveisIdEditarRouteImport } from './routes/admin.imoveis.$id.editar'
+import { Route as ApiPublicCrmEmpreendimentosRouteImport } from './routes/api/public/crm/empreendimentos'
+import { Route as ApiPublicCrmImoveisRouteImport } from './routes/api/public/crm/imoveis'
+import { Route as ApiPublicCrmLeadsRouteImport } from './routes/api/public/crm/leads'
 
-const SobreRoute = SobreRouteImport.update({
-  id: '/sobre',
-  path: '/sobre',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmpreendimentosRoute = EmpreendimentosRouteImport.update({
-  id: '/empreendimentos',
-  path: '/empreendimentos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContatoRoute = ContatoRouteImport.update({
-  id: '/contato',
-  path: '/contato',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -72,14 +47,34 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ImoveisIndexRoute = ImoveisIndexRouteImport.update({
-  id: '/imoveis/',
-  path: '/imoveis/',
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmpreendimentosRoute = EmpreendimentosRouteImport.update({
+  id: '/empreendimentos',
+  path: '/empreendimentos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -87,34 +82,9 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
-const ImovelRefRoute = ImovelRefRouteImport.update({
-  id: '/imovel/$ref',
-  path: '/imovel/$ref',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ImoveisSlugRoute = ImoveisSlugRouteImport.update({
-  id: '/imoveis/$slug',
-  path: '/imoveis/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EmpreendimentoSlugRoute = EmpreendimentoSlugRouteImport.update({
-  id: '/empreendimento/$slug',
-  path: '/empreendimento/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminLeadsRoute = AdminLeadsRouteImport.update({
-  id: '/leads',
-  path: '/leads',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCrmRoute = AdminCrmRouteImport.update({
-  id: '/crm',
-  path: '/crm',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminCorretoresRoute = AdminCorretoresRouteImport.update({
-  id: '/corretores',
-  path: '/corretores',
+const AdminBlogRoute = AdminBlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
@@ -122,15 +92,40 @@ const AdminConfiguracoesRoute = AdminConfiguracoesRouteImport.update({
   path: '/configuracoes',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminBlogRoute = AdminBlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const AdminCorretoresRoute = AdminCorretoresRouteImport.update({
+  id: '/corretores',
+  path: '/corretores',
   getParentRoute: () => AdminRoute,
 } as any)
-const AdminImoveisIndexRoute = AdminImoveisIndexRouteImport.update({
+const AdminCrmRoute = AdminCrmRouteImport.update({
+  id: '/crm',
+  path: '/crm',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLeadsRoute = AdminLeadsRouteImport.update({
+  id: '/leads',
+  path: '/leads',
+  getParentRoute: () => AdminRoute,
+} as any)
+const EmpreendimentoSlugRoute = EmpreendimentoSlugRouteImport.update({
+  id: '/empreendimento/$slug',
+  path: '/empreendimento/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImoveisIndexRoute = ImoveisIndexRouteImport.update({
   id: '/imoveis/',
   path: '/imoveis/',
-  getParentRoute: () => AdminRoute,
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImoveisSlugRoute = ImoveisSlugRouteImport.update({
+  id: '/imoveis/$slug',
+  path: '/imoveis/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImovelRefRoute = ImovelRefRouteImport.update({
+  id: '/imovel/$ref',
+  path: '/imovel/$ref',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminEmpreendimentosIndexRoute =
   AdminEmpreendimentosIndexRouteImport.update({
@@ -138,36 +133,20 @@ const AdminEmpreendimentosIndexRoute =
     path: '/empreendimentos/',
     getParentRoute: () => AdminRoute,
   } as any)
-const AdminImoveisNovoRoute = AdminImoveisNovoRouteImport.update({
-  id: '/imoveis/novo',
-  path: '/imoveis/novo',
-  getParentRoute: () => AdminRoute,
-} as any)
 const AdminEmpreendimentosNovoRoute =
   AdminEmpreendimentosNovoRouteImport.update({
     id: '/empreendimentos/novo',
     path: '/empreendimentos/novo',
     getParentRoute: () => AdminRoute,
   } as any)
-const ApiPublicCrmLeadsRoute = ApiPublicCrmLeadsRouteImport.update({
-  id: '/api/public/crm/leads',
-  path: '/api/public/crm/leads',
-  getParentRoute: () => rootRouteImport,
+const AdminImoveisIndexRoute = AdminImoveisIndexRouteImport.update({
+  id: '/imoveis/',
+  path: '/imoveis/',
+  getParentRoute: () => AdminRoute,
 } as any)
-const ApiPublicCrmImoveisRoute = ApiPublicCrmImoveisRouteImport.update({
-  id: '/api/public/crm/imoveis',
-  path: '/api/public/crm/imoveis',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiPublicCrmEmpreendimentosRoute =
-  ApiPublicCrmEmpreendimentosRouteImport.update({
-    id: '/api/public/crm/empreendimentos',
-    path: '/api/public/crm/empreendimentos',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AdminImoveisIdEditarRoute = AdminImoveisIdEditarRouteImport.update({
-  id: '/imoveis/$id/editar',
-  path: '/imoveis/$id/editar',
+const AdminImoveisNovoRoute = AdminImoveisNovoRouteImport.update({
+  id: '/imoveis/novo',
+  path: '/imoveis/novo',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminEmpreendimentosIdEditarRoute =
@@ -176,6 +155,27 @@ const AdminEmpreendimentosIdEditarRoute =
     path: '/empreendimentos/$id/editar',
     getParentRoute: () => AdminRoute,
   } as any)
+const AdminImoveisIdEditarRoute = AdminImoveisIdEditarRouteImport.update({
+  id: '/imoveis/$id/editar',
+  path: '/imoveis/$id/editar',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ApiPublicCrmEmpreendimentosRoute =
+  ApiPublicCrmEmpreendimentosRouteImport.update({
+    id: '/api/public/crm/empreendimentos',
+    path: '/api/public/crm/empreendimentos',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicCrmImoveisRoute = ApiPublicCrmImoveisRouteImport.update({
+  id: '/api/public/crm/imoveis',
+  path: '/api/public/crm/imoveis',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCrmLeadsRoute = ApiPublicCrmLeadsRouteImport.update({
+  id: '/api/public/crm/leads',
+  path: '/api/public/crm/leads',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -373,46 +373,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sobre': {
-      id: '/sobre'
-      path: '/sobre'
-      fullPath: '/sobre'
-      preLoaderRoute: typeof SobreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/empreendimentos': {
-      id: '/empreendimentos'
-      path: '/empreendimentos'
-      fullPath: '/empreendimentos'
-      preLoaderRoute: typeof EmpreendimentosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contato': {
-      id: '/contato'
-      path: '/contato'
-      fullPath: '/contato'
-      preLoaderRoute: typeof ContatoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -422,18 +387,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/imoveis/': {
-      id: '/imoveis/'
-      path: '/imoveis'
-      fullPath: '/imoveis/'
-      preLoaderRoute: typeof ImoveisIndexRouteImport
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/empreendimentos': {
+      id: '/empreendimentos'
+      path: '/empreendimentos'
+      fullPath: '/empreendimentos'
+      preLoaderRoute: typeof EmpreendimentosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -443,46 +436,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/imovel/$ref': {
-      id: '/imovel/$ref'
-      path: '/imovel/$ref'
-      fullPath: '/imovel/$ref'
-      preLoaderRoute: typeof ImovelRefRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/imoveis/$slug': {
-      id: '/imoveis/$slug'
-      path: '/imoveis/$slug'
-      fullPath: '/imoveis/$slug'
-      preLoaderRoute: typeof ImoveisSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/empreendimento/$slug': {
-      id: '/empreendimento/$slug'
-      path: '/empreendimento/$slug'
-      fullPath: '/empreendimento/$slug'
-      preLoaderRoute: typeof EmpreendimentoSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin/leads': {
-      id: '/admin/leads'
-      path: '/leads'
-      fullPath: '/admin/leads'
-      preLoaderRoute: typeof AdminLeadsRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/crm': {
-      id: '/admin/crm'
-      path: '/crm'
-      fullPath: '/admin/crm'
-      preLoaderRoute: typeof AdminCrmRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/corretores': {
-      id: '/admin/corretores'
-      path: '/corretores'
-      fullPath: '/admin/corretores'
-      preLoaderRoute: typeof AdminCorretoresRouteImport
+    '/admin/blog': {
+      id: '/admin/blog'
+      path: '/blog'
+      fullPath: '/admin/blog'
+      preLoaderRoute: typeof AdminBlogRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/configuracoes': {
@@ -492,32 +450,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminConfiguracoesRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/blog': {
-      id: '/admin/blog'
-      path: '/blog'
-      fullPath: '/admin/blog'
-      preLoaderRoute: typeof AdminBlogRouteImport
+    '/admin/corretores': {
+      id: '/admin/corretores'
+      path: '/corretores'
+      fullPath: '/admin/corretores'
+      preLoaderRoute: typeof AdminCorretoresRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/admin/imoveis/': {
-      id: '/admin/imoveis/'
-      path: '/imoveis'
-      fullPath: '/admin/imoveis/'
-      preLoaderRoute: typeof AdminImoveisIndexRouteImport
+    '/admin/crm': {
+      id: '/admin/crm'
+      path: '/crm'
+      fullPath: '/admin/crm'
+      preLoaderRoute: typeof AdminCrmRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/admin/leads': {
+      id: '/admin/leads'
+      path: '/leads'
+      fullPath: '/admin/leads'
+      preLoaderRoute: typeof AdminLeadsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/empreendimento/$slug': {
+      id: '/empreendimento/$slug'
+      path: '/empreendimento/$slug'
+      fullPath: '/empreendimento/$slug'
+      preLoaderRoute: typeof EmpreendimentoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis/': {
+      id: '/imoveis/'
+      path: '/imoveis'
+      fullPath: '/imoveis/'
+      preLoaderRoute: typeof ImoveisIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imoveis/$slug': {
+      id: '/imoveis/$slug'
+      path: '/imoveis/$slug'
+      fullPath: '/imoveis/$slug'
+      preLoaderRoute: typeof ImoveisSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imovel/$ref': {
+      id: '/imovel/$ref'
+      path: '/imovel/$ref'
+      fullPath: '/imovel/$ref'
+      preLoaderRoute: typeof ImovelRefRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/empreendimentos/': {
       id: '/admin/empreendimentos/'
       path: '/empreendimentos'
       fullPath: '/admin/empreendimentos/'
       preLoaderRoute: typeof AdminEmpreendimentosIndexRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/imoveis/novo': {
-      id: '/admin/imoveis/novo'
-      path: '/imoveis/novo'
-      fullPath: '/admin/imoveis/novo'
-      preLoaderRoute: typeof AdminImoveisNovoRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/empreendimentos/novo': {
@@ -527,11 +513,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminEmpreendimentosNovoRouteImport
       parentRoute: typeof AdminRoute
     }
-    '/api/public/crm/leads': {
-      id: '/api/public/crm/leads'
-      path: '/api/public/crm/leads'
-      fullPath: '/api/public/crm/leads'
-      preLoaderRoute: typeof ApiPublicCrmLeadsRouteImport
+    '/admin/imoveis/': {
+      id: '/admin/imoveis/'
+      path: '/imoveis'
+      fullPath: '/admin/imoveis/'
+      preLoaderRoute: typeof AdminImoveisIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/imoveis/novo': {
+      id: '/admin/imoveis/novo'
+      path: '/imoveis/novo'
+      fullPath: '/admin/imoveis/novo'
+      preLoaderRoute: typeof AdminImoveisNovoRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/empreendimentos/$id/editar': {
+      id: '/admin/empreendimentos/$id/editar'
+      path: '/empreendimentos/$id/editar'
+      fullPath: '/admin/empreendimentos/$id/editar'
+      preLoaderRoute: typeof AdminEmpreendimentosIdEditarRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/imoveis/$id/editar': {
+      id: '/admin/imoveis/$id/editar'
+      path: '/imoveis/$id/editar'
+      fullPath: '/admin/imoveis/$id/editar'
+      preLoaderRoute: typeof AdminImoveisIdEditarRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/api/public/crm/empreendimentos': {
+      id: '/api/public/crm/empreendimentos'
+      path: '/api/public/crm/empreendimentos'
+      fullPath: '/api/public/crm/empreendimentos'
+      preLoaderRoute: typeof ApiPublicCrmEmpreendimentosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/crm/imoveis': {
@@ -541,26 +555,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCrmImoveisRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/crm/empreendimentos': {
-      id: '/api/public/crm/empreendimentos'
-      path: '/api/public/crm/empreendimentos'
-      fullPath: '/api/public/crm/empreendimentos'
-      preLoaderRoute: typeof ApiPublicCrmEmpreendimentosRouteImport
+    '/api/public/crm/leads': {
+      id: '/api/public/crm/leads'
+      path: '/api/public/crm/leads'
+      fullPath: '/api/public/crm/leads'
+      preLoaderRoute: typeof ApiPublicCrmLeadsRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/admin/imoveis/$id/editar': {
-      id: '/admin/imoveis/$id/editar'
-      path: '/imoveis/$id/editar'
-      fullPath: '/admin/imoveis/$id/editar'
-      preLoaderRoute: typeof AdminImoveisIdEditarRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/empreendimentos/$id/editar': {
-      id: '/admin/empreendimentos/$id/editar'
-      path: '/empreendimentos/$id/editar'
-      fullPath: '/admin/empreendimentos/$id/editar'
-      preLoaderRoute: typeof AdminEmpreendimentosIdEditarRouteImport
-      parentRoute: typeof AdminRoute
     }
   }
 }

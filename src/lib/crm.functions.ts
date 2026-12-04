@@ -7,7 +7,7 @@ const leadIdSchema = z.object({ leadId: z.string().uuid() });
 
 /** Registra um lead do site e já envia ao CRM. Público (formulários do portal). */
 export const submitLead = createServerFn({ method: "POST" })
-  .inputValidator((input) => newLeadSchema.parse(input))
+  .validator((input) => newLeadSchema.parse(input))
   .handler(async ({ data }) => {
     const { postToCrm } = await import("@/lib/crm.server");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
@@ -55,7 +55,7 @@ export const submitLead = createServerFn({ method: "POST" })
  */
 export const syncLeadToCrm = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((input) => leadIdSchema.parse(input))
+  .validator((input) => leadIdSchema.parse(input))
   .handler(async ({ data, context }) => {
     await assertAdmin(context);
     const { postToCrm } = await import("@/lib/crm.server");
