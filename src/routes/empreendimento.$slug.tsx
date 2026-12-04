@@ -5,6 +5,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { whatsappLink, formatPrice } from "@/lib/site";
 import { ArrowLeft, MapPin } from "lucide-react";
 import DOMPurify from "dompurify";
+import { safeHttpsUrl } from "@/lib/security-validation";
 
 export const Route = createFileRoute("/empreendimento/$slug")({
   component: DevelopmentDetail,
@@ -38,7 +39,7 @@ function DevelopmentDetail() {
 
   const gallery = (data.gallery as string[]) || [];
   const allImages = [data.cover_image, ...gallery].filter(Boolean) as string[];
-  const videos = (data.videos as string[]) || [];
+  const videos = ((data.videos as string[]) || []).map(safeHttpsUrl).filter((url): url is string => url !== null);
   const differentials = (data.differentials as string[]) || [];
 
   return (
@@ -96,8 +97,8 @@ function DevelopmentDetail() {
               </div>
             )}
 
-            {data.virtual_tour_url && (
-              <a href={data.virtual_tour_url} target="_blank" rel="noreferrer" className="btn-outline mt-8 inline-flex">Acessar tour virtual</a>
+            {safeHttpsUrl(data.virtual_tour_url) && (
+              <a href={safeHttpsUrl(data.virtual_tour_url) ?? undefined} target="_blank" rel="noopener noreferrer" className="btn-outline mt-8 inline-flex">Acessar tour virtual</a>
             )}
 
             {data.map_embed && (

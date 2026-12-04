@@ -8,6 +8,7 @@ import { useRealtorProfile } from "@/lib/site-settings";
 import { Bed, Bath, Car, Maximize, MapPin, ArrowLeft, Ruler, X, ChevronLeft, ChevronRight, PlayCircle, CalendarDays } from "lucide-react";
 import { toVideoEmbed, isValidVideoUrl } from "@/lib/video-url";
 import { canSchedule, schedulingLink } from "@/lib/scheduling";
+import { safeHttpsUrl } from "@/lib/security-validation";
 
 const FALLBACK_PROPERTY_IMAGE = "/placeholder.svg";
 
@@ -158,11 +159,11 @@ function PropertyDetail() {
               </div>
             )}
 
-            {data.virtual_tour_url && (
+            {safeHttpsUrl(data.virtual_tour_url) && (
               <div className="mt-10">
                 <h2 className="text-xl font-semibold">Tour Virtual 360°</h2>
                 <div className="mt-3 aspect-video overflow-hidden rounded-lg bg-black">
-                  <iframe src={data.virtual_tour_url} className="h-full w-full" allow="fullscreen; xr-spatial-tracking" />
+                  <iframe src={safeHttpsUrl(data.virtual_tour_url) ?? undefined} className="h-full w-full" allow="fullscreen; xr-spatial-tracking" title="Tour virtual do imóvel" referrerPolicy="strict-origin-when-cross-origin" />
                 </div>
               </div>
             )}

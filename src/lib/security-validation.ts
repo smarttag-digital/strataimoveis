@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+export function csvCell(value: unknown): string {
+  const text = String(value ?? "");
+  const safe = /^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+
 export function safeHttpsUrl(input: unknown): string | null {
   if (typeof input !== "string" || input.length > 4096) return null;
   try {

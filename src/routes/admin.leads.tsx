@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Download } from "lucide-react";
+import { csvCell } from "@/lib/security-validation";
 
 export const Route = createFileRoute("/admin/leads")({
   component: AdminLeads,
@@ -22,10 +23,10 @@ function AdminLeads() {
     if (!data) return;
     const headers = ["Nome", "Telefone", "Email", "Mensagem", "Interesse", "Origem", "Data"];
     const rows = data.map((l) => [
-      l.name, l.phone ?? "", l.email ?? "", (l.message ?? "").replace(/"/g, '""'),
+      l.name, l.phone ?? "", l.email ?? "", l.message ?? "",
       l.property_interest ?? "", l.source ?? "", new Date(l.created_at).toLocaleString("pt-BR"),
     ]);
-    const csv = [headers, ...rows].map((r) => r.map((c) => `"${c}"`).join(",")).join("\n");
+    const csv = [headers, ...rows].map((r) => r.map(csvCell).join(",")).join("\n");
     const blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
