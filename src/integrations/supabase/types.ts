@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           bio?: string | null
@@ -73,6 +74,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author?: string | null
           category?: string | null
@@ -117,6 +119,7 @@ export type Database = {
           id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: string | null
@@ -147,8 +150,8 @@ export type Database = {
           created_at: string
           delivery_date: string | null
           description: string | null
-          differentials: Json
-          gallery: Json
+          differentials: NonNullable<Json>
+          gallery: NonNullable<Json>
           id: string
           is_featured: boolean
           latitude: number | null
@@ -163,9 +166,10 @@ export type Database = {
           slug: string
           units_count: number | null
           updated_at: string
-          videos: Json
+          videos: NonNullable<Json>
           virtual_tour_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           builder?: string | null
@@ -175,8 +179,8 @@ export type Database = {
           created_at?: string
           delivery_date?: string | null
           description?: string | null
-          differentials?: Json
-          gallery?: Json
+          differentials?: NonNullable<Json>
+          gallery?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           latitude?: number | null
@@ -191,7 +195,7 @@ export type Database = {
           slug: string
           units_count?: number | null
           updated_at?: string
-          videos?: Json
+          videos?: NonNullable<Json>
           virtual_tour_url?: string | null
         }
         Update: {
@@ -203,8 +207,8 @@ export type Database = {
           created_at?: string
           delivery_date?: string | null
           description?: string | null
-          differentials?: Json
-          gallery?: Json
+          differentials?: NonNullable<Json>
+          gallery?: NonNullable<Json>
           id?: string
           is_featured?: boolean
           latitude?: number | null
@@ -219,7 +223,7 @@ export type Database = {
           slug?: string
           units_count?: number | null
           updated_at?: string
-          videos?: Json
+          videos?: NonNullable<Json>
           virtual_tour_url?: string | null
         }
         Relationships: []
@@ -240,6 +244,7 @@ export type Database = {
           source: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           crm_error?: string | null
@@ -285,8 +290,8 @@ export type Database = {
           cover_image: string | null
           created_at: string
           description: string | null
-          features: Json
-          gallery: Json
+          features: NonNullable<Json>
+          gallery: NonNullable<Json>
           id: string
           iptu: number | null
           is_featured: boolean
@@ -311,9 +316,10 @@ export type Database = {
           total_area: number | null
           transaction_type: string
           updated_at: string
-          videos: Json
+          videos: NonNullable<Json>
           virtual_tour_url: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           agent_id?: string | null
@@ -326,8 +332,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string | null
-          features?: Json
-          gallery?: Json
+          features?: NonNullable<Json>
+          gallery?: NonNullable<Json>
           id?: string
           iptu?: number | null
           is_featured?: boolean
@@ -352,7 +358,7 @@ export type Database = {
           total_area?: number | null
           transaction_type?: string
           updated_at?: string
-          videos?: Json
+          videos?: NonNullable<Json>
           virtual_tour_url?: string | null
         }
         Update: {
@@ -367,8 +373,8 @@ export type Database = {
           cover_image?: string | null
           created_at?: string
           description?: string | null
-          features?: Json
-          gallery?: Json
+          features?: NonNullable<Json>
+          gallery?: NonNullable<Json>
           id?: string
           iptu?: number | null
           is_featured?: boolean
@@ -393,7 +399,7 @@ export type Database = {
           total_area?: number | null
           transaction_type?: string
           updated_at?: string
-          videos?: Json
+          videos?: NonNullable<Json>
           virtual_tour_url?: string | null
         }
         Relationships: [
@@ -410,17 +416,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -431,6 +438,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
